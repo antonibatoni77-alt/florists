@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@source "./";
+
+/* Base UI: establish a stacking context at the root so portalled
+   popups (Dialog, Select, Menu, Tooltip) layer above page content. */
+html {
+  isolation: isolate;
+}
+body {
+  position: relative;
+}
+
+/*
+ * ============================================================
+ * DESIGN SYSTEM — "Botanical Field Guide"
+ * See DESIGN.md at the project root for the full design brief.
+ * ============================================================
+ */
+@theme {
+  /* Fonts */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Work Sans", system-ui, sans-serif;
+
+  /* Swamp — deep green backgrounds & surfaces */
+  --color-swamp-950: #0c1712;
+  --color-swamp-900: #122019;
+  --color-swamp-800: #1a2d22;
+  --color-swamp-700: #24402f;
+  --color-swamp-600: #325640;
+
+  /* Moss — primary brand green accent */
+  --color-moss-300: #a9cf9e;
+  --color-moss-400: #8bb87d;
+  --color-moss-500: #6fa361;
+  --color-moss-600: #558749;
+  --color-moss-700: #416b39;
+
+  /* Fern — secondary lighter green for highlights/icons */
+  --color-fern-300: #c7dfb1;
+  --color-fern-400: #b0d195;
+
+  /* Parchment — warm neutral text tones on dark backgrounds */
+  --color-parchment-50: #faf7ec;
+  --color-parchment-100: #f1ead2;
+  --color-parchment-300: #d9cfad;
+  --color-parchment-500: #a89a78;
+
+  /* Clay — earthy warm accent, used sparingly (toxicity/warnings) */
+  --color-clay-400: #c9835a;
+  --color-clay-500: #ad6540;
+
+  /* Motion */
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-fade-in-up: fade-in-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-scale-in: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
